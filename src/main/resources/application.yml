@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: pokeapi-clean-api
+  datasource:
+    url: jdbc:h2:mem:pokeapi;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  sql:
+    init:
+      mode: always
+  cache:
+    cache-names: pokemon,pokemon-list
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=15m
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+pokeapi:
+  base-url: https://pokeapi.co/api/v2
+  timeout: 3s
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
